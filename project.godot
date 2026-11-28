@@ -23,3 +23,17 @@ renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/default_filters/use_nearest_mipmap_filter=false
 environment/defaults/default_clear_color=Color(0.035, 0.055, 0.09, 1)
+
+[autoload]
+
+TimeSystem="*res://scripts/time_system.gd"
+NeedsSystem="*res://scripts/needs_system.gd"
+SaveSystem="*res://scripts/save_system.gd"
+AudioSystem="*res://scripts/audio_system.gd"
+ActivitySystem="*res://scripts/activity_system.gd"
+FurnitureSystem="*res://scripts/furniture_system.gd"
+SettingsSystem="*res://scripts/settings_system.gd"
+CalendarSystem="*res://scripts/calendar_system.gd"
+NavigationSystem="*res://scripts/navigation_system.gd"
+NotificationSystem="*res://scripts/notification_system.gd"
+AnimationSystem="*res://scripts/animation_system.gd"
