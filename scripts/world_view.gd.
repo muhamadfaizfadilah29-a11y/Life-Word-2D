@@ -1,0 +1,77 @@
+
+extends Node2D
+
+var room_color := Color("#26364a")
+var floor_color := Color("#b58b69")
+var wall_color := Color("#e6d5bd")
+
+func _draw() -> void:
+    var screen_size := get_viewport_rect().size
+
+    # Latar belakang ruangan
+    draw_rect(
+        Rect2(Vector2.ZERO, screen_size),
+        room_color
+    )
+
+    # Dinding
+    draw_rect(
+        Rect2(0, 0, screen_size.x, screen_size.y * 0.65),
+        wall_color
+    )
+
+    # Lantai
+    draw_rect(
+        Rect2(
+            0,
+            screen_size.y * 0.65,
+            screen_size.x,
+            screen_size.y * 0.35
+        ),
+        floor_color
+    )
+
+    # Garis pemisah dinding dan lantai
+    draw_line(
+        Vector2(0, screen_size.y * 0.65),
+        Vector2(screen_size.x, screen_size.y * 0.65),
+        Color("#725541"),
+        4.0
+    )
+
+    # Jendela
+    draw_rect(
+        Rect2(
+            screen_size.x * 0.12,
+            screen_size.y * 0.12,
+            screen_size.x * 0.22,
+            screen_size.y * 0.27
+        ),
+        Color("#8bd4ef")
+    )
+
+    draw_rect(
+        Rect2(
+            screen_size.x * 0.12,
+            screen_size.y * 0.12,
+            screen_size.x * 0.22,
+            screen_size.y * 0.27
+        ),
+        Color("#ffffff"),
+        false,
+        5.0
+    )
+
+    draw_line(
+        Vector2(screen_size.x * 0.23, screen_size.y * 0.12),
+        Vector2(screen_size.x * 0.23, screen_size.y * 0.39),
+        Color("#ffffff"),
+        4.0
+    )
+
+    draw_line(
+        Vector2(screen_size.x * 0.12, screen_size.y * 0.255),
+        Vector2(screen_size.x * 0.34, screen_size.y * 0.255),
+        Color("#ffffff"),
+        4.0
+    )
