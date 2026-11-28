@@ -133,6 +133,10 @@ func update_hud() -> void:
 func _on_time_changed(hour: int, minute: int, period: String) -> void:
     update_hud()
 
+    for child in get_children():
+        if child is ColorRect:
+            child.color = VisualSystem.get_period_color(period)
+
 func _on_needs_changed(energy: int, hunger: int, cleanliness: int) -> void:
     update_hud()
 
