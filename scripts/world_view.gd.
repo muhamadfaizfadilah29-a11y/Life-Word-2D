@@ -11,7 +11,7 @@ func _draw() -> void:
         Color("#e9d9c6")
     )
 
-    # Lantai kayu
+    # Lantai
     draw_rect(
         Rect2(
             Vector2(0, wall_height),
@@ -37,20 +37,19 @@ func _draw() -> void:
     )
 
     draw_rect(window_rect, Color("#8bd4ef"))
-    draw_rect(window_rect, Color("#ffffff"), false, 6.0)
+    draw_rect(window_rect, Color.WHITE, false, 6.0)
 
-    # Bingkai jendela
     draw_line(
         Vector2(window_rect.position.x + window_rect.size.x / 2, window_rect.position.y),
         Vector2(window_rect.position.x + window_rect.size.x / 2, window_rect.end.y),
-        Color("#ffffff"),
+        Color.WHITE,
         5.0
     )
 
     draw_line(
         Vector2(window_rect.position.x, window_rect.position.y + window_rect.size.y / 2),
         Vector2(window_rect.end.x, window_rect.position.y + window_rect.size.y / 2),
-        Color("#ffffff"),
+        Color.WHITE,
         5.0
     )
 
@@ -63,4 +62,52 @@ func _draw() -> void:
             screen_size.y * 0.16
         ),
         Color("#d8a58b")
+    )
+
+    # Sofa
+    draw_rect(
+        Rect2(760, 350, 300, 95),
+        Color("#668b9c")
+    )
+    draw_rect(
+        Rect2(745, 330, 330, 45),
+        Color("#83aebe")
+    )
+    draw_rect(
+        Rect2(745, 375, 35, 75),
+        Color("#526f7d")
+    )
+    draw_rect(
+        Rect2(1025, 375, 35, 75),
+        Color("#526f7d")
+    )
+
+    # Meja
+    draw_rect(
+        Rect2(430, 470, 210, 22),
+        Color("#795239")
+    )
+    draw_rect(
+        Rect2(445, 490, 15, 55),
+        Color("#65452f")
+    )
+    draw_rect(
+        Rect2(610, 490, 15, 55),
+        Color("#65452f")
+    )
+
+    # Lemari
+    draw_rect(
+        Rect2(1050, 130, 130, 230),
+        Color("#986d4e")
+    )
+    draw_rect(
+        Rect2(1060, 140, 110, 210),
+        Color("#bd9470")
+    )
+    draw_line(
+        Vector2(1115, 140),
+        Vector2(1115, 350),
+        Color("#795239"),
+        4.0
     )
