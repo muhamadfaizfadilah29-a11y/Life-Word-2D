@@ -122,6 +122,14 @@ func enter_game() -> void:
 
     character.set_character(selected_character)
 
+var joystick = Control.new()
+joystick.name = "VirtualJoystick"
+joystick.set_script(load("res://scripts/joystick.gd"))
+joystick.position = Vector2(35, 520)
+joystick.size = Vector2(160, 160)
+joystick.z_index = 10
+add_child(joystick)
+
     var controller = Node.new()
     controller.name = "PlayerController"
     controller.set_script(load("res://scripts/player_controller.gd"))
