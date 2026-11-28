@@ -23,8 +23,7 @@ func _process(delta: float) -> void:
     )
 
     if is_instance_valid(joystick):
-        if joystick.direction.length() > 0.1:
-            direction = joystick.direction
+        direction = joystick.direction
 
     if direction.length() > 0.1:
         player.position += direction.normalized() * move_speed * delta
@@ -32,4 +31,4 @@ func _process(delta: float) -> void:
     var screen_size := get_viewport().get_visible_rect().size
 
     player.position.x = clampf(player.position.x, 70.0, screen_size.x - 70.0)
-player.position.y = clampf(player.position.y, 390.0, screen_size.y - 70.0)
+    player.position.y = clampf(player.position.y, 390.0, screen_size.y - 70.0)
