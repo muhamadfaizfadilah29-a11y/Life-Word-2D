@@ -3,150 +3,281 @@ extends Control
 
 const GAME_TITLE = "LIFE WORD"
 
-var selected_character = ""
-var game_started = false
-var game_minutes = 420
-var day_number = 1
-var completed_objectives = []
+var selected_character: String = "Cowok"
+var content: VBoxContainer
+var time_label: Label
+var needs_label: Label
 
-var objectives = [
-    "Bangun tidur",
-    "Rapikan tempat tidur",
-    "Mandi",
-    "Sarapan",
-    "Bersantai"
-]
-
-var main_container: VBoxContainer
-
-func _ready():
+func _ready() -> void:
+    TimeSystem.time_changed.connect(_on_time_changed)
+    TimeSystem.new_day_started.connect(_on_new_day)
+    NeedsSystem.needs_changed.connect(_on_needs_changed)
     show_main_menu()
 
-func clear_screen():
+func clear_screen() -> void:
     for child in get_children():
         child.queue_free()
 
-func create_label(text_value: String, font_size: int):
+    time_label = null
+    needs_label = null
+
+func setup_layout() -> void:
+    var background = ColorRect.new()
+    background.color = Color("#172337")
+    background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    add_child(background)
+
+    var center = CenterContainer.new()
+    center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    add_child(center)
+
+    content = VBoxContainer.new()
+    content.custom_minimum_size = Vector2(500, 0)
+    content.add_theme_constant_override("separation", 14)
+    center.add_child(content)
+
+func add_title(value: String) -> void:
     var label = Label.new()
-    label.text = text_value
+    label.text = value
     label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    label.add_theme_font_size_override("font_size", font_size)
-    add_child(label)
+    label.add_theme_font_size_override("font_size", 42)
+    content.add_child(label)
+
+func add_info(value: String) -> Label:
+    var label = Label.new()
+    label.text = value
+    label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    label.add_theme_font_size_override("font_size", 19)
+    label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    content.add_child(label)
     return label
 
-func create_button(text_value: String, callback: Callable):
+func add_button(value: String, callback: Callable) -> void:
     var button = Button.new()
-    button.text = text_value
-    button.custom_minimum_size = Vector2(280, 65)
-    button.add_theme_font_size_override("font_size", 22)
+    button.text = value
+    button.custom_minimum_size = Vector2(450, 55)
+    button.add_theme_font_size_override("font_size", 20)
     button.pressed.connect(callback)
-    add_child(button)
-    return button
+    content.add_child(button)
 
-func show_main_menu():
-    game_started = false
+func show_main_menu() -> void:
     clear_screen()
+    setup_layout()
 
-    create_label(GAME_TITLE, 60)
-    create_label("A peaceful little life", 22)
-    create_label("Modern Anime Life Simulation", 18)
+    add_title(GAME_TITLE)
+    add_info("A peaceful little life")
+    add_info("Modern Anime Life Simulation")
 
-    create_button("MULAI PERMAINAN", show_character_select)
-    create_button("KELUAR", exit_game)
+    add_button("MULAI PERMAINAN", show_character_select)
+    add_button("LANJUTKAN PERMAINAN", load_game)
+    add_button("KELUAR", exit_game)
 
-func show_character_select():
+func show_character_select() -> void:
     clear_screen()
+    setup_layout()
 
-    create_label("PILIH KARAKTER", 42)
-    create_button("COWOK", func(): choose_character("Cowok"))
-    create_button("CEWEK", func(): choose_character("Cewek"))
-    create_button("KEMBALI", show_main_menu)
+    add_title("PILIH KARAKTER")
+    add_info("Pilih karakter untuk memulai kehidupanmu.")
 
-func choose_character(character: String):
+    add_button("COWOK", func(): choose_character("Cowok"))
+    add_button("CEWEK", func(): choose_character("Cewek"))
+    add_button("KEMBALI", show_main_menu)
+
+func choose_character(character: String) -> void:
     selected_character = character
-    completed_objectives.clear()
-    game_minutes = 420
-    day_number = 1
-    show_loading_screen()
 
-func show_loading_screen():
-    clear_screen()
+    TimeSystem.set_time(7, 0)
+    NeedsSystem.energy = 100
+    NeedsSystem.hunger = 100
+    NeedsSystem.cleanliness = 100
 
-    create_label("LIFE WORD", 52)
-    create_label("Menyiapkan rumahmu...", 25)
-
-    var progress = ProgressBar.new()
-    progress.custom_minimum_size = Vector2(350, 25)
-    progress.max_value = 100
-    progress.value = 100
-    add_child(progress)
-
-    await get_tree().create_timer(1.5).timeout
+    ActivitySystem.reset_daily_activities()
+    CalendarSystem.day = 1
+    CalendarSystem.week_day_index = 0
+    CalendarSystem.month_index = 0
+    CalendarSystem.year = 2026
 
     enter_game()
 
-func enter_game():
-    game_started = true
+func enter_game() -> void:
     clear_screen()
+    setup_layout()
 
-    create_label("SELAMAT DATANG DI RUMAH", 34)
-    create_label("Karakter: " + selected_character, 22)
-    create_label("Hari: " + str(day_number), 20)
+    add_title("SELAMAT DATANG DI RUMAH")
+    add_info("Karakter: " + selected_character)
 
-    create_button("INTERAKSI", interact)
-    create_button("OBJEKTIF HARIAN", show_objectives)
-    create_button("SIMPAN PERMAINAN", save_game)
-    create_button("MENU UTAMA", show_main_menu)
+    time_label = add_info("")
+    needs_label = add_info("")
 
-func interact():
-    create_label("Kamu sedang berada di rumah.", 20)
+    update_hud()
 
-func show_objectives():
+    add_button("MASUK RUMAH", show_home)
+    add_button("OBJEKTIF HARIAN", show_objectives)
+    add_button("KALENDER", show_calendar)
+    add_button("SIMPAN PERMAINAN", save_game)
+    add_button("MENU UTAMA", show_main_menu)
+
+func update_hud() -> void:
+    if is_instance_valid(time_label):
+        time_label.text = "Hari %d | %s | %s" % [
+            TimeSystem.current_day,
+            TimeSystem.get_formatted_time(),
+            TimeSystem.get_period()
+        ]
+
+    if is_instance_valid(needs_label):
+        needs_label.text = "Energi: %d | Lapar: %d | Kebersihan: %d" % [
+            NeedsSystem.energy,
+            NeedsSystem.hunger,
+            NeedsSystem.cleanliness
+        ]
+
+func _on_time_changed(hour: int, minute: int, period: String) -> void:
+    update_hud()
+
+func _on_needs_changed(energy: int, hunger: int, cleanliness: int) -> void:
+    update_hud()
+
+func _on_new_day(day: int) -> void:
+    CalendarSystem.advance_day()
+    ActivitySystem.reset_daily_activities()
+    NotificationSystem.notify_new_day(day)
+
+func show_home(message: String = "") -> void:
     clear_screen()
+    setup_layout()
 
-    create_label("OBJEKTIF HARIAN", 38)
+    add_title("RUMAHKU")
+    add_info("Pilih furnitur untuk berinteraksi.")
 
-    for objective in objectives:
+    if message != "":
+        add_info(message)
+
+    add_button("TEMPAT TIDUR", func(): use_furniture("Tempat Tidur"))
+    add_button("KAMAR MANDI", func(): use_furniture("Kamar Mandi"))
+    add_button("KULKAS", func(): use_furniture("Kulkas"))
+    add_button("SOFA", func(): use_furniture("Sofa"))
+    add_button("TELEVISI", func(): use_furniture("Televisi"))
+    add_button("MEJA MAKAN", func(): use_furniture("Meja Makan"))
+    add_button("KEMBALI", enter_game)
+
+func use_furniture(furniture_name: String) -> void:
+    var result = FurnitureSystem.use_furniture(furniture_name)
+
+    if not result.get("success", false):
+        return
+
+    match result.get("action", ""):
+        "eat":
+            NeedsSystem.eat()
+        "sleep":
+            NeedsSystem.sleep()
+        "shower":
+            NeedsSystem.shower()
+        "rest":
+            NeedsSystem.rest()
+
+    show_home(result.get("message", ""))
+
+func show_objectives() -> void:
+    clear_screen()
+    setup_layout()
+
+    add_title("OBJEKTIF HARIAN")
+
+    add_info(
+        "Selesai: %d dari %d" % [
+            ActivitySystem.get_completed_count(),
+            ActivitySystem.get_total_count()
+        ]
+    )
+
+    for activity in ActivitySystem.activities:
+        var done = ActivitySystem.is_completed(activity)
         var button = Button.new()
-        var done = completed_objectives.has(objective)
 
-        button.text = ("✓ " if done else "○ ") + objective
-        button.custom_minimum_size = Vector2(350, 55)
+        button.text = ("✓ " if done else "○ ") + activity
+        button.custom_minimum_size = Vector2(450, 48)
         button.disabled = done
+        content.add_child(button)
 
         button.pressed.connect(
-            func():
-                complete_objective(objective)
+            func(): complete_activity(activity)
         )
 
-        add_child(button)
+    add_button("KEMBALI", enter_game)
 
-    create_button("KEMBALI", enter_game)
-
-func complete_objective(objective: String):
-    if not completed_objectives.has(objective):
-        completed_objectives.append(objective)
+func complete_activity(activity: String) -> void:
+    if ActivitySystem.complete_activity(activity):
+        NotificationSystem.notify_activity(activity)
 
     show_objectives()
 
-func save_game():
+func show_calendar() -> void:
+    clear_screen()
+    setup_layout()
+
+    add_title("KALENDER")
+    add_info(CalendarSystem.get_calendar_text())
+    add_info("Hari dalam permainan: %d" % TimeSystem.current_day)
+
+    add_button("KEMBALI", enter_game)
+
+func save_game() -> void:
     var data = {
         "character": selected_character,
-        "minutes": game_minutes,
-        "day": day_number,
-        "completed": completed_objectives
+        "hour": TimeSystem.current_hour,
+        "minute": TimeSystem.current_minute,
+        "game_day": TimeSystem.current_day,
+        "calendar_day": CalendarSystem.day,
+        "week_day": CalendarSystem.week_day_index,
+        "month": CalendarSystem.month_index,
+        "year": CalendarSystem.year,
+        "energy": NeedsSystem.energy,
+        "hunger": NeedsSystem.hunger,
+        "cleanliness": NeedsSystem.cleanliness,
+        "completed": ActivitySystem.completed_activities
     }
 
-    var file = FileAccess.open(
-        "user://life_word_save.json",
-        FileAccess.WRITE
+    if SaveSystem.save_data(data):
+        NotificationSystem.notify_saved()
+        enter_game()
+
+func load_game() -> void:
+    var data = SaveSystem.load_data()
+
+    if data.is_empty():
+        clear_screen()
+        setup_layout()
+        add_title("BELUM ADA DATA")
+        add_info("Mulai permainan baru terlebih dahulu.")
+        add_button("KEMBALI", show_main_menu)
+        return
+
+    selected_character = str(data.get("character", "Cowok"))
+
+    TimeSystem.current_day = int(data.get("game_day", 1))
+    TimeSystem.set_time(
+        int(data.get("hour", 7)),
+        int(data.get("minute", 0))
     )
 
-    if file:
-        file.store_string(JSON.stringify(data))
-        file.close()
+    CalendarSystem.day = int(data.get("calendar_day", 1))
+    CalendarSystem.week_day_index = int(data.get("week_day", 0))
+    CalendarSystem.month_index = int(data.get("month", 0))
+    CalendarSystem.year = int(data.get("year", 2026))
 
-    create_label("PROGRES TERSIMPAN", 22)
+    NeedsSystem.energy = int(data.get("energy", 100))
+    NeedsSystem.hunger = int(data.get("hunger", 100))
+    NeedsSystem.cleanliness = int(data.get("cleanliness", 100))
 
-func exit_game():
+    ActivitySystem.completed_activities.clear()
+
+    for activity in data.get("completed", []):
+        ActivitySystem.completed_activities.append(str(activity))
+
+    enter_game()
+
+func exit_game() -> void:
     get_tree().quit()
