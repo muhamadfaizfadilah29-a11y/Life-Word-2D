@@ -31,5 +31,5 @@ func _process(delta: float) -> void:
 
     var screen_size := get_viewport().get_visible_rect().size
 
-    player.position.x = clampf(player.position.x, 40.0, screen_size.x - 40.0)
-    player.position.y = clampf(player.position.y, 250.0, screen_size.y - 60.0)
+    player.position.x = clampf(player.position.x, 70.0, screen_size.x - 70.0)
+player.position.y = clampf(player.position.y, 390.0, screen_size.y - 70.0)
