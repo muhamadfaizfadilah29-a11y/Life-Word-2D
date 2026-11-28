@@ -106,14 +106,19 @@ func choose_character(character: String) -> void:
     CalendarSystem.month_index = 0
     CalendarSystem.year = 2026
 
-    enter_game()
-
 func enter_game() -> void:
     clear_screen()
     setup_layout()
 
     add_title("SELAMAT DATANG DI RUMAH")
     add_info("Karakter: " + selected_character)
+
+    var character = Node2D.new()
+    character.name = "PlayerCharacter"
+    character.set_script(load("res://scripts/character.gd"))
+    character.position = Vector2(640, 430)
+    character.z_index = 3
+    add_child(character)
 
     time_label = add_info("")
     needs_label = add_info("")
@@ -125,6 +130,8 @@ func enter_game() -> void:
     add_button("KALENDER", show_calendar)
     add_button("SIMPAN PERMAINAN", save_game)
     add_button("MENU UTAMA", show_main_menu)
+
+    character.set_character(selected_character)
 
 func update_hud() -> void:
     if is_instance_valid(time_label):
