@@ -133,6 +133,12 @@ func enter_game() -> void:
 
     character.set_character(selected_character)
 
+var controller = Node.new()
+controller.name = "PlayerController"
+controller.set_script(load("res://scripts/player_controller.gd"))
+add_child(controller)
+controller.set_player(character)
+
 func update_hud() -> void:
     if is_instance_valid(time_label):
         time_label.text = "Hari %d | %s | %s" % [
