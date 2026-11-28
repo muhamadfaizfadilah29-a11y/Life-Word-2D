@@ -9,6 +9,7 @@ var active_touch: int = -1
 
 func _ready() -> void:
     custom_minimum_size = Vector2(160, 160)
+    size = Vector2(160, 160)
     mouse_filter = Control.MOUSE_FILTER_STOP
     queue_redraw()
 
