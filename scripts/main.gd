@@ -120,6 +120,14 @@ func enter_game() -> void:
     character.z_index = 1
     add_child(character)
 
+    character.set_character(selected_character)
+
+    var controller = Node.new()
+    controller.name = "PlayerController"
+    controller.set_script(load("res://scripts/player_controller.gd"))
+    add_child(controller)
+    controller.set_player(character)
+
     time_label = add_info("")
     needs_label = add_info("")
 
@@ -130,14 +138,6 @@ func enter_game() -> void:
     add_button("KALENDER", show_calendar)
     add_button("SIMPAN PERMAINAN", save_game)
     add_button("MENU UTAMA", show_main_menu)
-
-    character.set_character(selected_character)
-
-var controller = Node.new()
-controller.name = "PlayerController"
-controller.set_script(load("res://scripts/player_controller.gd"))
-add_child(controller)
-controller.set_player(character)
 
 func update_hud() -> void:
     if is_instance_valid(time_label):
