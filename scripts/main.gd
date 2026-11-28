@@ -117,7 +117,7 @@ func enter_game() -> void:
     character.name = "PlayerCharacter"
     character.set_script(load("res://scripts/character.gd"))
     character.position = Vector2(640, 430)
-    character.z_index = 3
+    character.z_index = 1
     add_child(character)
 
     time_label = add_info("")
