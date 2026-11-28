@@ -24,9 +24,20 @@ func clear_screen() -> void:
 func setup_layout() -> void:
     var background = ColorRect.new()
     background.color = VisualSystem.get_period_color(TimeSystem.get_period())
+    background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    add_child(background)
+
+    var room = Node2D.new()
+    room.name = "RoomBackground"
+    room.set_script(load("res://scripts/world_view.gd"))
+    room.z_index = 1
+    add_child(room)
 
     var center = CenterContainer.new()
     center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    center.z_index = 2
     add_child(center)
 
     content = VBoxContainer.new()
