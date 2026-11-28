@@ -170,6 +170,9 @@ func _on_time_changed(hour: int, minute: int, period: String) -> void:
         if child is ColorRect:
             child.color = VisualSystem.get_period_color(period)
 
+        if child.name == "RoomBackground":
+            child.update_visuals()
+
 func _on_needs_changed(energy: int, hunger: int, cleanliness: int) -> void:
     update_hud()
 
