@@ -129,6 +129,7 @@ joystick.position = Vector2(35, 520)
 joystick.size = Vector2(160, 160)
 joystick.z_index = 10
 add_child(joystick)
+controller.set_joystick(joystick)
 
     var controller = Node.new()
     controller.name = "PlayerController"
