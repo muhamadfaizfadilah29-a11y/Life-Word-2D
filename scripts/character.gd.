@@ -1,0 +1,64 @@
+
+extends Node2D
+
+var character_type: String = "Cowok"
+var character_color: Color = Color("#4b83c4")
+
+func _ready() -> void:
+    if character_type == "Cewek":
+        character_color = Color("#d979a9")
+    queue_redraw()
+
+func set_character(type: String) -> void:
+    character_type = type
+    if character_type == "Cewek":
+        character_color = Color("#d979a9")
+    else:
+        character_color = Color("#4b83c4")
+    queue_redraw()
+
+func _draw() -> void:
+    # Bayangan karakter
+    draw_ellipse(
+        Vector2(0, 65),
+        Vector2(34, 9),
+        Color(0, 0, 0, 0.25)
+    )
+
+    # Badan
+    draw_rect(
+        Rect2(-23, 0, 46, 48),
+        character_color
+    )
+
+    # Kepala
+    draw_circle(
+        Vector2(0, -20),
+        25,
+        Color("#ffdbb5")
+    )
+
+    # Rambut
+    draw_arc(
+        Vector2(0, -23),
+        25,
+        PI,
+        TAU,
+        32,
+        Color("#38251e"),
+        13.0
+    )
+
+    # Mata
+    draw_circle(Vector2(-9, -20), 3, Color("#292329"))
+    draw_circle(Vector2(9, -20), 3, Color("#292329"))
+
+    # Kaki
+    draw_rect(
+        Rect2(-19, 48, 15, 17),
+        Color("#303b59")
+    )
+    draw_rect(
+        Rect2(4, 48, 15, 17),
+        Color("#303b59")
+    )
