@@ -1,10 +1,12 @@
 
 extends Node2D
 
+var base_position: Vector2
 var character_type: String = "Cowok"
 var character_color: Color = Color("#4b83c4")
 
 func _ready() -> void:
+    base_position = position
     update_character()
 
 func set_character(type: String) -> void:
@@ -24,8 +26,7 @@ var idle_offset: float = 0.0
 
 func _process(delta: float) -> void:
     idle_timer += delta
-    idle_offset = sin(idle_timer * 2.0) * 2.0
-    queue_redraw()
+    position.y = base_position.y + sin(idle_timer * 2.0) * 2.0
 
 func _draw() -> void:
     # Bayangan kaki
@@ -58,7 +59,7 @@ func _draw() -> void:
     draw_rect(Rect2(-7, -12, 14, 13), Color("#ffdbb5"))
 
     # Kepala
-    draw_circle(Vector2(0, -30 + idle_offset), 27, Color("#ffdbb5"))
+    draw_circle(Vector2(0, -30), 27, Color("#ffdbb5"))
 
     # Rambut
     draw_circle(Vector2(0, -43), 25, Color("#38251e"))
