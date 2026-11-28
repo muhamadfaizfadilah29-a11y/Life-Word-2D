@@ -5,60 +5,86 @@ var character_type: String = "Cowok"
 var character_color: Color = Color("#4b83c4")
 
 func _ready() -> void:
-    if character_type == "Cewek":
-        character_color = Color("#d979a9")
-    queue_redraw()
+    update_character()
 
 func set_character(type: String) -> void:
     character_type = type
+    update_character()
+
+func update_character() -> void:
     if character_type == "Cewek":
         character_color = Color("#d979a9")
     else:
         character_color = Color("#4b83c4")
+
     queue_redraw()
 
 func _draw() -> void:
-    # Bayangan karakter
-    draw_ellipse(
-        Vector2(0, 65),
-        Vector2(34, 9),
-        Color(0, 0, 0, 0.25)
-    )
+    # Bayangan kaki
+    draw_circle(Vector2(0, 67), 24, Color("#000000", 0.18))
+
+    # Kaki
+    draw_rect(Rect2(-17, 38, 13, 27), Color("#303b59"))
+    draw_rect(Rect2(4, 38, 13, 27), Color("#303b59"))
+
+    # Sepatu
+    draw_circle(Vector2(-10, 65), 8, Color("#eeeeee"))
+    draw_circle(Vector2(11, 65), 8, Color("#eeeeee"))
 
     # Badan
-    draw_rect(
-        Rect2(-23, 0, 46, 48),
+    draw_colored_polygon(
+        PackedVector2Array([
+            Vector2(-21, -2),
+            Vector2(21, -2),
+            Vector2(25, 42),
+            Vector2(-25, 42)
+        ]),
         character_color
     )
 
+    # Tangan
+    draw_circle(Vector2(-25, 17), 8, Color("#ffdbb5"))
+    draw_circle(Vector2(25, 17), 8, Color("#ffdbb5"))
+
+    # Leher
+    draw_rect(Rect2(-7, -12, 14, 13), Color("#ffdbb5"))
+
     # Kepala
-    draw_circle(
-        Vector2(0, -20),
-        25,
-        Color("#ffdbb5")
-    )
+    draw_circle(Vector2(0, -30), 27, Color("#ffdbb5"))
 
     # Rambut
-    draw_arc(
-        Vector2(0, -23),
-        25,
-        PI,
-        TAU,
-        32,
-        Color("#38251e"),
-        13.0
+    draw_circle(Vector2(0, -43), 25, Color("#38251e"))
+    draw_rect(Rect2(-25, -43, 50, 15), Color("#38251e"))
+
+    # Poni
+    draw_colored_polygon(
+        PackedVector2Array([
+            Vector2(-23, -39),
+            Vector2(-13, -53),
+            Vector2(-3, -42),
+            Vector2(8, -54),
+            Vector2(24, -39),
+            Vector2(18, -31),
+            Vector2(-18, -31)
+        ]),
+        Color("#38251e")
     )
 
     # Mata
-    draw_circle(Vector2(-9, -20), 3, Color("#292329"))
-    draw_circle(Vector2(9, -20), 3, Color("#292329"))
+    draw_circle(Vector2(-10, -29), 4, Color("#292329"))
+    draw_circle(Vector2(10, -29), 4, Color("#292329"))
 
-    # Kaki
-    draw_rect(
-        Rect2(-19, 48, 15, 17),
-        Color("#303b59")
-    )
-    draw_rect(
-        Rect2(4, 48, 15, 17),
-        Color("#303b59")
+    # Kilau mata
+    draw_circle(Vector2(-11, -31), 1.5, Color.WHITE)
+    draw_circle(Vector2(9, -31), 1.5, Color.WHITE)
+
+    # Mulut
+    draw_arc(
+        Vector2(0, -19),
+        5,
+        0.2,
+        PI - 0.2,
+        12,
+        Color("#a85d58"),
+        1.5
     )
