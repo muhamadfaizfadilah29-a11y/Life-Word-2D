@@ -3,7 +3,7 @@ extends Node
 
 var player: Node2D
 var joystick: Control
-var move_speed: float = 220.0
+var move_speed: float = 150.0
 
 func set_player(target: Node2D) -> void:
     player = target
