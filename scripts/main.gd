@@ -23,10 +23,7 @@ func clear_screen() -> void:
 
 func setup_layout() -> void:
     var background = ColorRect.new()
-    background.color = Color("#172337")
-    background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    add_child(background)
+    background.color = VisualSystem.get_period_color(TimeSystem.get_period())
 
     var center = CenterContainer.new()
     center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
